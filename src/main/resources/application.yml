@@ -1,0 +1,115 @@
+spring:
+  application:
+    name: COMMUNICATION-SERVICE
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://demo-auth.swifttech.com.np
+  datasource:
+    url: jdbc:postgresql://172.20.23.44:5432/communication
+    username: admin
+    password: Admin&1234
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      pool-name: MyHikariCP
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  data:
+    redis:
+      host: 172.20.23.43
+      port: 6379
+      password: 1meR3mIt321
+  mail:
+    host: smtp.office365.com
+    port: 587
+    username: alertremittancev2@swifttech.com.np
+    password: R#W!tt@Pc34G00d
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  #          ssl:
+  #            enable: true
+  # Kafka Consumer properties
+  kafka:
+    producer:
+      bootstrap-servers: 192.168.1.114:9092
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      group-id: notification_group
+    consumer:
+      auto-offset-reset: earliest
+      bootstrap-servers: 192.168.1.114:9092
+      group-id: notification_id
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+# Common Kafka Properties
+auto.create.topics.enable: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+        exclude: env, shutdown
+  endpoint:
+    health:
+      show-details: always
+      enabled: true
+    info:
+      enabled: true
+    metrics:
+      enabled: true
+
+kafka:
+  topic:
+    notification: NOTIFICATION-LOCAL
+    application: APPLICATION-LOCAL
+    mobile: MOBILE-LOCAL
+    bulkWithDiffMessage: BULK_WITH_DIFF_MESSAGE-LOCAL
+    bulkWithSameMessage: BULK_WITH_SAME_MESSAGE-LOCAL
+otp:
+  length: 4
+  expiry-time-second: 600
+
+server:
+  port: 8002
+  url: http://localhost:8002
+  max-http-request-header-size: 30KB
+services:
+  master: https://demo-gateway.swifttech.com.np/api/v2/master/
+  user: https://demo-gateway.swifttech.com.np/api/v2/user/
+  customer: https://demo-gateway.swifttech.com.np/api/v2/customer/
+
+sms:
+  username: RemitTest
+  password: Remit@Test123
+  organizationCode: RemitTest
+
+aes:
+  encryption:
+    algorithm: AES
+    padding: AES/ECB/PKCS5Padding
+    secretKey: ${ENCRYPTION_SECRET_KEY}
+    xsrfToken: ${ENCRYPTION_XSRF_TOKEN}
+
+jasypt:
+  encryptor:
+    password: Nepal@123
+    algorithm: PBEWithHMACSHA512AndAES_256
+
+
+firebase:
+  batchSize: 40

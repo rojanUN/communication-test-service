@@ -1,0 +1,9 @@
+package com.swifttech.communication.record;
+
+/*
+ * @Created At 03/03/2024
+ * @Author suroj.awal
+ */
+
+public record EmailRecord(String subject, String body) {
+}

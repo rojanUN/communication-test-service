@@ -1,0 +1,86 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.2'
+    id 'io.spring.dependency-management' version '1.1.4'
+    id "org.sonarqube" version "6.0.1.5171"
+}
+
+group = 'com.swifttech'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    sourceCompatibility = '21'
+}
+
+repositories {
+    mavenCentral()
+}
+sonar {
+    properties {
+        property "sonar.projectKey", "remit-v2_Backend_communication-service_2a3f12b1-c148-4346-9c50-ae3755743651"
+        property "sonar.projectName", "Communication Service"
+    }
+}
+
+ext {
+    set('springCloudVersion', "2023.0.0")
+}
+
+dependencies {
+    implementation 'org.apache.groovy:groovy-templates:4.0.18'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+    implementation 'org.springframework.boot:spring-boot-starter-test'
+    implementation 'org.springframework.kafka:spring-kafka'
+    implementation 'io.projectreactor.addons:reactor-extra:3.5.1'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.projectlombok:lombok'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'com.google.firebase:firebase-admin:9.3.0'
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0'
+    implementation 'io.hypersistence:hypersistence-utils-hibernate-63:3.7.3'
+    implementation 'org.springframework.boot:spring-boot-starter-mail:3.2.3'
+    implementation 'org.hibernate.orm:hibernate-envers:6.4.4.Final'
+    implementation 'org.springframework.cloud:spring-cloud-starter-circuitbreaker-reactor-resilience4j'
+    implementation 'commons-codec:commons-codec:1.15'
+    implementation 'com.warrenstrange:googleauth:1.2.0'
+
+    implementation 'io.micrometer:micrometer-tracing'
+    implementation 'io.micrometer:micrometer-tracing-bridge-otel'
+    implementation 'io.opentelemetry:opentelemetry-exporter-otlp'
+    implementation 'io.opentelemetry:opentelemetry-sdk'
+
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    implementation 'dev.samstevens.totp:totp:1.7.1'
+    implementation 'org.modelmapper:modelmapper:3.2.0'
+    implementation 'com.zaxxer:HikariCP:6.0.0'
+    implementation 'org.quartz-scheduler:quartz:2.3.2'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    testImplementation 'io.projectreactor:reactor-test'
+    annotationProcessor 'org.projectlombok:lombok'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+    annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.1.0'
+    runtimeOnly 'org.postgresql:postgresql'
+    implementation 'com.github.ulisesbocchio:jasypt-spring-boot-starter:3.0.5'
+    implementation 'com.zaxxer:HikariCP:6.0.0'
+    implementation 'org.springframework:spring-aop:6.1.14'
+
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+compileJava {
+    options.compilerArgs += [
+            '-Amapstruct.defaultComponentModel=spring'
+    ]
+}

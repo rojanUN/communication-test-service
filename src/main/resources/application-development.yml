@@ -1,0 +1,82 @@
+spring:
+  application:
+    name: COMMUNICATION-SERVICE
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://demo-ld-auth.swifttech.com.np
+  datasource:
+    url: jdbc:postgresql://${POSTGRESQL_HOST}:${POSTGRESQL_PORT}/${POSTGRESQL_DATABASE:communication}
+    username: ${POSTGRESQL_USERNAME}
+    password: ${POSTGRESQL_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  mail:
+    host: smtp.office365.com
+    port: 587
+    username: alertremittancev2@swifttech.com.np
+    password: R#W!tt@Pc34G00d
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: http://192.168.1.115:4318/v1/traces
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health, info, metrics
+        exclude: env, shutdown
+  endpoint:
+    health:
+      show-details: ALWAYS
+      enabled: true
+  health:
+    circuitbreakers:
+      enabled: true
+  kafka:
+    consumer:
+      auto-offset-reset: earliest
+      bootstrap-servers: ${KAFKA_URL}:${KAFKA_PORT}
+      group-id: notification_id
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  jackson:
+    default-property-inclusion: non_null
+kafka:
+  topic:
+    application: ${KAFKA_TOPIC_APPLICATION}
+    notification: ${KAFKA_TOPIC_NOTIFICATION}
+    mobile: ${KAFKA_TOPIC_MOBILE}
+    bulkWithDiffMessage: ${KAFKA_TOPIC_BULK_WITH_DIFF_MESSAGE}
+    bulkWithSameMessage: ${KAFKA_TOPIC_BULK_WITH_SAME_MESSAGE}
+otp:
+  length: 4
+  expiry-time-second: 600
+server:
+  port: 8002
+  url: ${GATEWAY_URL}
+
+services:
+  master: http://master-service:8004/api/v2/master/
+  user: http://user-service:8006/api/v2/user/
+  customer: http://customer-service:8001/api/v2/customer/
+
+sms:
+  username: RemitTest
+  password: Remit@Test123
+  organizationCode: RemitTest
